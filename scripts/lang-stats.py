@@ -17,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import PAIR_H, FONT, THEME, STITCH, REDUCE, PASTELS, sparkle, heart, dots_pattern, write_variants  # noqa: E402
+from theme import winter, snow, snow_css, PAIR_H, FONT, THEME, STITCH, REDUCE, PASTELS, sparkle, heart, dots_pattern, write_variants  # noqa: E402
 
 OUT = sys.argv[1]
 USER = os.environ.get("GITHUB_USER", "unreadcode")
@@ -175,6 +175,7 @@ def render(totals, nrepos):
     @media (prefers-color-scheme: light){{
       .track{{fill:#FCE4F0}} .gap{{fill:#FFFFFF}} .barbd{{stroke:#FFC9E2}}
     }}
+    {snow_css(H) if winter() else ""}
     .reveal{{transform-box:fill-box;transform-origin:left center;animation:reveal 1.4s cubic-bezier(.2,.8,.2,1) .3s both}}
     @keyframes reveal{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
     .leg{{opacity:0;animation:in .5s ease both}}
@@ -191,6 +192,7 @@ def render(totals, nrepos):
     <circle class="breathe" cx="{W-40}" cy="40" r="130" fill="#FFB8DC" filter="url(#blur)"/>
     <circle class="breathe" cx="60" cy="{H-40}" r="120" fill="#FF9ECF" filter="url(#blur)" style="animation-delay:-3s"/>
     <rect width="{W}" height="{H}" fill="url(#dots)"/>
+    {snow(12, W, H, seed=8) if winter() else ""}
   </g>
   <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="26" fill="none" class="bd" stroke-width="1.2"/>
   <rect class="stitch" x="6" y="6" width="{W-12}" height="{H-12}" rx="22" fill="none" stroke="url(#edge)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity=".85"/>

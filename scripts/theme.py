@@ -111,3 +111,46 @@ def write_variants(out, name, s):
     for suffix, rule in (("dark", "@media not all"), ("light", "@media all")):
         with open(os.path.join(out, f"{base}-{suffix}.svg"), "w") as f:
             f.write(s.replace(q, rule))
+
+
+# ───────────────────────────── seasonal snow ─────────────────────────────
+def winter(today=None):
+    """Dec–Feb. Cards rebuilt by the Action follow this; static assets set SNOW at build time."""
+    import datetime as _dt
+    m = (today or _dt.date.today()).month
+    return m in (12, 1, 2)
+
+
+FLAKE = ("M0,-7 V7 M-6.06,-3.5 L6.06,3.5 M-6.06,3.5 L6.06,-3.5 "
+         "M-2,-5.5 L0,-4 L2,-5.5 M-2,5.5 L0,4 L2,5.5")
+
+
+def snow_css(h):
+    return (".flake{animation-name:snowfall;animation-timing-function:linear;animation-iteration-count:infinite}"
+            ".flake.b{animation-name:snowfallb}"
+            ".twirl{transform-box:fill-box;transform-origin:center;animation:twirl 6s linear infinite}"
+            "@keyframes twirl{to{transform:rotate(360deg)}}"
+            f"@keyframes snowfall{{0%{{transform:translate(0,-16px)}}50%{{transform:translate(14px,{h/2:.0f}px)}}100%{{transform:translate(-4px,{h+16}px)}}}}"
+            f"@keyframes snowfallb{{0%{{transform:translate(0,-16px)}}50%{{transform:translate(-14px,{h/2:.0f}px)}}100%{{transform:translate(6px,{h+16}px)}}}}")
+
+
+def snow(n, w, h, seed=11):
+    """White flakes + dots with a soft pink outline so they read on pastel pink; needs snow_css(h)."""
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        x = rnd.uniform(8, w - 8)
+        dur = rnd.uniform(9, 16)
+        delay = -rnd.uniform(0, dur)
+        cls = "flake b" if i % 2 else "flake"
+        if i % 3 == 0:  # little round snow dot
+            r = rnd.uniform(2.4, 4.0)
+            shape = f'<circle r="{r:.1f}" fill="#FFFFFF" stroke="#EC9CC1" stroke-width="1.1"/>'
+        else:
+            s = rnd.uniform(.95, 1.6)
+            shape = (f'<g transform="scale({s:.2f})"><g class="twirl" style="animation-delay:{delay:.1f}s">'
+                     f'<path d="{FLAKE}" fill="none" stroke="#EC9CC1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<path d="{FLAKE}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'</g></g>')
+        out.append(f'<g transform="translate({x:.0f},0)"><g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">{shape}</g></g>')
+    return "".join(out)

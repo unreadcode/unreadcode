@@ -4,11 +4,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from theme import (PAIR_H, FONT, THEME, STITCH, REDUCE, PETAL_CSS, sparkle, heart,  # noqa: E402
-                   petals, petal_keyframes, dots_pattern, write_variants)
+                   petals, petal_keyframes, dots_pattern, write_variants,
+                   winter, snow, snow_css)
 
 OUT = sys.argv[1]
 INK = "#6B2F57"      # cat outline, same in both themes
 CREAM = "#FFF8FB"
+SNOW = winter()      # snow + Santa hat in Dec–Feb; rebuild assets to switch
 
 
 def write(name, s):
@@ -33,12 +35,7 @@ def cat():
   <g class="earR"><path d="M54,-16 L50,-72 L12,-44 Z" fill="{CREAM}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M46,-28 L44,-58 L22,-43 Z" fill="#FFB3D4"/></g>
   <ellipse cx="0" cy="0" rx="64" ry="52" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
-  <!-- bow -->
-  <g transform="translate(36,-42) rotate(18)">
-    <path d="M0,0 L-15,-10 L-15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M0,0 L15,-10 L15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
-    <circle r="4.5" fill="#FFB3D4" stroke="{INK}" stroke-width="2"/>
-  </g>
+  {hat_or_bow()}
   <g class="eyes">
     <ellipse cx="-24" cy="4" rx="8" ry="10" fill="#3A2742"/><ellipse cx="24" cy="4" rx="8" ry="10" fill="#3A2742"/>
     <circle cx="-21" cy="0" r="3.2" fill="#fff"/><circle cx="27" cy="0" r="3.2" fill="#fff"/>
@@ -57,6 +54,22 @@ def cat():
     <ellipse cx="-40" cy="-6" rx="11" ry="9" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
     <ellipse cx="40" cy="-6" rx="11" ry="9" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
   </g>'''
+
+
+BOW = f'''<g transform="translate(36,-42) rotate(18)">
+    <path d="M0,0 L-15,-10 L-15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0,0 L15,-10 L15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
+    <circle r="4.5" fill="#FFB3D4" stroke="{INK}" stroke-width="2"/>
+  </g>'''
+HAT = f'''<g class="hat">
+    <path d="M-44,-34 C-40,-74 -2,-104 34,-96 C56,-92 66,-74 62,-58 C58,-66 50,-72 40,-72 C30,-60 26,-46 28,-38 Z" fill="#FF9CC2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-50,-34 C-30,-48 14,-50 36,-38 C40,-36 40,-28 34,-26 C12,-38 -26,-36 -46,-22 C-54,-24 -55,-31 -50,-34 Z" fill="#FFFFFF" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="62" cy="-58" r="9.5" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>
+  </g>'''
+
+
+def hat_or_bow():
+    return HAT if SNOW else BOW
 
 
 CAT_CSS = """
@@ -93,6 +106,7 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
     {STITCH}
     {PETAL_CSS}
     {petal_keyframes(H)}
+    {snow_css(H) if SNOW else ""}
     {CAT_CSS}
     .wipe{{transform-box:fill-box;transform-origin:left center;animation:wipe 9s cubic-bezier(.4,0,.2,1) infinite}}
     @keyframes wipe{{0%{{transform:scaleX(0)}}25%,88%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
@@ -115,7 +129,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
       <circle class="drift1" cx="460" cy="270" r="90" fill="#FFB8DC"/>
     </g>
     <rect width="{W}" height="{H}" fill="url(#dots)"/>
-    {petals(16, W, H)}
+    {petals(8 if SNOW else 16, W, H)}
+    {snow(26, W, H) if SNOW else ""}
   </g>
   {stitched(W, H, 26, "url(#edge)")}
 
@@ -191,6 +206,7 @@ def card(fname, name, accent, accent2, glyph, line1, line2, tags, extra="", tilt
     text{{font-family:{FONT}}}
     {THEME}
     {STITCH}
+    {snow_css(CH) if SNOW else ""}
     .blink{{animation:blink 1.4s ease-in-out infinite alternate}}
     @keyframes blink{{from{{opacity:1}}to{{opacity:.25}}}}
     .breathe{{animation:breathe 5s ease-in-out infinite alternate}}
@@ -205,6 +221,7 @@ def card(fname, name, accent, accent2, glyph, line1, line2, tags, extra="", tilt
     <rect width="{CW}" height="{CH}" class="bg"/>
     <circle class="breathe" cx="{CW-30}" cy="20" r="90" fill="{accent}" filter="url(#blur)"/>
     <rect width="{CW}" height="{CH}" fill="url(#dots)"/>
+    {snow(7, CW, CH, seed=len(name)) if SNOW else ""}
   </g>
   {stitched(CW, CH, 22, "url(#e)", 1.8)}
   {sparkle(CW-34, 60, 7, accent2, .3)}
@@ -348,6 +365,7 @@ about = f'''<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="
     {STITCH}
     .row{{opacity:0;animation:in .5s cubic-bezier(.2,.7,.2,1) both}}
     @keyframes in{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
+    {snow_css(AH) if SNOW else ""}
     .hl{{animation:hl 18s steps(1) 2s infinite}}
     @keyframes hl{{{"".join(kf)}}}
     .breathe{{animation:breathe 6s ease-in-out infinite alternate}}
@@ -360,6 +378,7 @@ about = f'''<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="
     <circle class="breathe" cx="{AW-40}" cy="{AH-40}" r="130" fill="#FFB3D6" filter="url(#blur)"/>
     <circle class="breathe" cx="60" cy="60" r="110" fill="#FF9ECF" filter="url(#blur)" style="animation-delay:-3s"/>
     <rect width="{AW}" height="{AH}" fill="url(#dots)"/>
+    {snow(14, AW, AH, seed=5) if SNOW else ""}
   </g>
   {stitched(AW, AH, 26, "url(#edge)")}
 
