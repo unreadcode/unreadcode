@@ -253,13 +253,13 @@ card(
     ["Swift 6", "AppKit", "MCP"], tilt=-2.2, tape_col="#FFB3D6",
 )
 card(
-    "card-3am.svg", "3am-in-prod", "#FFB3D6", "#FFB89A",
-    '<path d="M26,8 A12,12 0 1 0 30,27 A9,9 0 1 1 26,8Z" fill="url(#e)"/>'
-    '<path class="blink" d="M28,10 l1.4,3 3,1.4 -3,1.4 -1.4,3 -1.4,-3 -3,-1.4 3,-1.4Z" fill="#FFE08F"/>',
-    "3 AM prod-outage simulator.", "Rust state engine · pseudo-tty",
-    ["Rust", "WASM", "Preact"],
-    tilt=1.8, tape_col="#FFB89A",
-    extra=f'<text x="{CW-22}" y="98" text-anchor="end" font-size="13" font-weight="800" class="lv blink">☾ 03:00</text>',
+    "card-midhop.svg", "Midhop", "#FFB3D6", "#FFB89A",
+    # two endpoints with a hop (the proxy) in between
+    '<path d="M9,27 Q20,3 31,27" fill="none" stroke="url(#e)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>'
+    '<circle cx="9" cy="28" r="4" fill="url(#e)"/><circle cx="31" cy="28" r="4" fill="url(#e)"/>'
+    '<circle class="blink" cx="20" cy="15" r="4.5" fill="#F27FB4"/>',
+    "HTTP/HTTPS debugging proxy.", "macOS &amp; Windows · replay · no login",
+    ["Go", "Flutter", "HTTP/2"], tilt=1.8, tape_col="#FFB89A",
 )
 card(
     "card-sail.svg", "Sail", "#FFB8DC", "#FFCDB8",
@@ -287,7 +287,7 @@ ROWS = [
     ("kv", "ai", ["Agents", "MCP servers"]),
     ("head", "♪ shipping", "mn"),
     ("kv", "refbin", "reference library"),
-    ("kv", "3am-in-prod", "outage simulator"),
+    ("kv", "midhop", "HTTP debugging proxy"),
     ("kv", "sail", "sing-box client"),
 ]
 
