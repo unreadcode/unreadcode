@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" role="img" aria-label="3am-in-prod">
+  <defs>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D4D"/><stop offset="1" stop-color="#F0B429"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="grid"/></pattern>
+    <clipPath id="c"><rect x=".5" y=".5" width="299" height="199" rx="12"/></clipPath>
+  </defs>
+  <style>
+    text{font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,"PingFang SC",monospace}
+    
+    .bg{fill:#0D1117} .bd{stroke:#30363D} .grid{stroke:#1B2230}
+    .t1{fill:#E6EDF3} .t2{fill:#9DA7B3} .t3{fill:#6E7681}
+    .pill{fill:#161B22;stroke:#30363D}
+    .hr{stroke:#21262D}
+    .blob{opacity:.22}
+    .rain{fill:#00F0FF;opacity:.32}
+    .s0{stop-color:#E6EDF3} .s1{stop-color:#7DF9FF}
+    @media all{
+      .bg{fill:#F6F8FA} .bd{stroke:#D0D7DE} .grid{stroke:#E6EAEF}
+      .t1{fill:#1F2328} .t2{fill:#4B535D} .t3{fill:#818B98}
+      .pill{fill:#FFFFFF;stroke:#D0D7DE}
+      .hr{stroke:#D8DEE4}
+      .blob{opacity:.10}
+      .rain{fill:#0969DA;opacity:.22}
+      .s0{stop-color:#1F2328} .s1{stop-color:#6F42C1}
+    }
+
+    
+    .comet{animation:comet 7s linear infinite}
+    .comet.b{animation-delay:-3.5s}
+    @keyframes comet{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+
+    .blink{animation:blink 1.2s steps(1) infinite}
+    @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:.15}}
+    .breathe{animation:breathe 5s ease-in-out infinite alternate}
+    @keyframes breathe{from{opacity:.12}to{opacity:.3}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+  </style>
+  <g clip-path="url(#c)">
+    <rect width="300" height="200" class="bg"/>
+    <circle class="breathe" cx="270" cy="20" r="90" fill="#FF4D4D" filter="url(#blur)"/>
+    <rect width="300" height="200" fill="url(#grid)" opacity=".7"/>
+  </g>
+  <rect x=".5" y=".5" width="299" height="199" rx="12" fill="none" class="bd"/>
+  <rect class="comet" x=".5" y=".5" width="299" height="199" rx="12" fill="none" stroke="url(#e)" stroke-width="1.6" pathLength="1000" stroke-dasharray="180 820" stroke-linecap="round" filter="url(#glow)"/>
+
+  <g transform="translate(22,22)">
+    <rect width="40" height="40" rx="10" fill="none" stroke="url(#e)" stroke-width="1.5"/>
+    <text x="7" y="26" font-size="15" font-weight="800" fill="#FF4D4D">&gt;</text><rect class="blink" x="20" y="14" width="10" height="14" fill="#F0B429"/>
+  </g>
+  <text x="278" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#FF4D4D" class="blink">● 03:00</text>
+  <text x="22" y="96" font-size="22" font-weight="800" class="t1">3am-in-prod</text>
+  <text x="22" y="120" font-size="12" class="t2">3 AM prod-outage simulator.</text>
+  <text x="22" y="138" font-size="12" class="t3">Rust state engine · pseudo-tty</text>
+  <g transform="translate(22,152)"><rect width="44" height="24" rx="12" class="pill"/><text x="22.0" y="16" text-anchor="middle" font-size="11" class="t2">Rust</text></g><g transform="translate(72,152)"><rect width="44" height="24" rx="12" class="pill"/><text x="22.0" y="16" text-anchor="middle" font-size="11" class="t2">WASM</text></g><g transform="translate(122,152)"><rect width="58" height="24" rx="12" class="pill"/><text x="29.0" y="16" text-anchor="middle" font-size="11" class="t2">Preact</text></g>
+</svg>
