@@ -65,6 +65,22 @@
   <img src="./assets/divider-dark.svg" width="100%" alt=""/>
 </picture>
 
+#### `$ github-linguist --breakdown`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unreadcode/unreadcode/output/languages-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/unreadcode/unreadcode/output/languages-light.svg"/>
+    <img src="https://raw.githubusercontent.com/unreadcode/unreadcode/output/languages-dark.svg" width="100%" alt="Language breakdown across my repositories"/>
+  </picture>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg"/>
+  <img src="./assets/divider-dark.svg" width="100%" alt=""/>
+</picture>
+
 #### `$ which --all stack`
 
 <p align="center">

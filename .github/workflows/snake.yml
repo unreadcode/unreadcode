@@ -1,4 +1,4 @@
-name: Generate Snake
+name: Generate Profile Stats
 
 on:
   schedule:
@@ -16,6 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate language breakdown
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # Optional: a PAT with read access to your private repos, to count them too
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python3 scripts/lang-stats.py dist
+
       - name: Generate snake SVGs
         uses: Platane/snk@v3
         with:
