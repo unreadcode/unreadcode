@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="30" viewBox="0 0 900 30" role="img" aria-label="divider">
   <style>
-    .hr{stroke:#5A4672} @media all{.hr{stroke:#FFC9E2}}
+    .hr{stroke:#FFB3D6} @media all{.hr{stroke:#FFC4DE}}
     .hop{animation:hop 8s linear infinite}
     @keyframes hop{from{transform:translateX(-20px)}to{transform:translateX(920px)}}
     .jump{animation:jump .5s ease-out infinite alternate}
@@ -17,9 +17,9 @@
   </style>
   <line x1="20" y1="15" x2="400" y2="15" class="hr" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
   <line x1="500" y1="15" x2="880" y2="15" class="hr" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
-  <g transform="translate(424,8) scale(0.8)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#C9B0FF"/></g>
-  <g transform="translate(450,5) scale(1.15)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#FF8DC4"/></g>
-  <g transform="translate(476,8) scale(0.8)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#9AD8FF"/></g>
+  <g transform="translate(424,8) scale(0.8)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#FFB3D6"/></g>
+  <g transform="translate(450,5) scale(1.15)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#FF9CCB"/></g>
+  <g transform="translate(476,8) scale(0.8)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#FFB8DC"/></g>
   <g transform="translate(408,15)"><path class="tw" style="animation-delay:0.00s" d="M0,-4 Q0,0 4,0 Q0,0 0,4 Q0,0 -4,0 Q0,0 0,-4Z" fill="#FFE08F"/></g>
   <g transform="translate(492,15)"><path class="tw" style="animation-delay:1.30s" d="M0,-4 Q0,0 4,0 Q0,0 0,4 Q0,0 -4,0 Q0,0 0,-4Z" fill="#FFE08F"/></g>
   <g class="hop"><g class="jump"><g transform="translate(0,6) scale(0.6)"><path d="M0,3 C-1,-1 -7,-2 -7,3 C-7,7 -2,9 0,12 C2,9 7,7 7,3 C7,-2 1,-1 0,3Z" fill="#FF9ECF"/></g></g></g>

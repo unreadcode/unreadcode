@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="mailto:i@unreadcode.com"><img src="https://img.shields.io/badge/mail-i%40unreadcode.com-FF8DC4?style=for-the-badge&logo=maildotru&logoColor=5A3A63&labelColor=FFB3DA" alt="Mail"/></a>
-  <a href="https://github.com/unreadcode?tab=followers"><img src="https://img.shields.io/github/followers/unreadcode?style=for-the-badge&logo=github&logoColor=5A3A63&label=followers&color=B79CFF&labelColor=D8C8FF" alt="GitHub Followers"/></a>
+  <a href="mailto:i@unreadcode.com"><img src="https://img.shields.io/badge/mail-i%40unreadcode.com-FFB3D6?style=for-the-badge&logo=maildotru&logoColor=6B2F57&labelColor=FFE0EE" alt="Mail"/></a>
+  <a href="https://github.com/unreadcode?tab=followers"><img src="https://img.shields.io/github/followers/unreadcode?style=for-the-badge&logo=github&logoColor=6B2F57&label=followers&color=FFC2DF&labelColor=FFE6F1" alt="GitHub Followers"/></a>
 </p>
 
 <picture>
@@ -45,18 +45,18 @@
     <td width="33%" valign="top" align="center">
       <a href="https://github.com/unreadcode/refbin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-refbin-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-refbin-light.svg"/><img src="./assets/card-refbin-dark.svg" width="100%" alt="Refbin"/></picture></a>
       <br/>
-      <a href="https://github.com/unreadcode/refbin/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/refbin?style=flat&logo=github&logoColor=5A3A63&label=stars&color=FF9ECF&labelColor=FFD1E6" alt="stars"/></a>
+      <a href="https://github.com/unreadcode/refbin/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/refbin?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFB3D6&labelColor=FFE6F1" alt="stars"/></a>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="https://github.com/unreadcode/3am-in-prod"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-3am-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-3am-light.svg"/><img src="./assets/card-3am-dark.svg" width="100%" alt="3am-in-prod"/></picture></a>
       <br/>
-      <a href="https://github.com/unreadcode/3am-in-prod/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/3am-in-prod?style=flat&logo=github&logoColor=5A3A63&label=stars&color=B79CFF&labelColor=E3D6FF" alt="stars"/></a>
-      <a href="https://unreadcode.github.io/3am-in-prod/"><img src="https://img.shields.io/badge/play-online-FFB89A?style=flat&logo=webassembly&logoColor=5A3A63&labelColor=FFD9C7" alt="Play online"/></a>
+      <a href="https://github.com/unreadcode/3am-in-prod/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/3am-in-prod?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFB3D6&labelColor=FFE6F1" alt="stars"/></a>
+      <a href="https://unreadcode.github.io/3am-in-prod/"><img src="https://img.shields.io/badge/play-online-FFCDB8?style=flat&logo=webassembly&logoColor=6B2F57&labelColor=FFEDE4" alt="Play online"/></a>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="https://github.com/unreadcode/sail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sail-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-sail-light.svg"/><img src="./assets/card-sail-dark.svg" width="100%" alt="Sail"/></picture></a>
       <br/>
-      <a href="https://github.com/unreadcode/sail/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/sail?style=flat&logo=github&logoColor=5A3A63&label=stars&color=7CC8F5&labelColor=CDEBFF" alt="stars"/></a>
+      <a href="https://github.com/unreadcode/sail/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/sail?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFC2DF&labelColor=FFF0F7" alt="stars"/></a>
     </td>
   </tr>
 </table>

@@ -7,23 +7,23 @@ FONT = ('ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Varela Round","Arial 
 
 # shared theme: cozy night-purple by default, strawberry-milk via media query
 THEME = """
-    .bg{fill:#1F1A2E} .bd{stroke:#4A3B5C} .dot{fill:#342A48}
-    .t1{fill:#FFF0F7} .t2{fill:#E3C9EC} .t3{fill:#A890B8}
-    .pill{fill:#2B2340;stroke:#5A4672}
-    .paper{fill:#262037;stroke:#4A3B5C}
-    .hr{stroke:#3E3352}
-    .blob{opacity:.30}
-    .pk{fill:#FF9ECF} .lv{fill:#C9B0FF} .mn{fill:#8EF0D0} .sk{fill:#9AD8FF} .bt{fill:#FFE08F}
-    .s0{stop-color:#FFB3DA} .s1{stop-color:#C9B0FF} .s2{stop-color:#9AD8FF}
+    .bg{fill:#FFE6F1} .bd{stroke:#FFC4DE} .dot{fill:#FFD3E7}
+    .t1{fill:#7A3A64} .t2{fill:#AE6B93} .t3{fill:#D297B8}
+    .pill{fill:#FFF6FA;stroke:#FFC4DE}
+    .paper{fill:#FFF8FB;stroke:#FFD0E5}
+    .hr{stroke:#FFC4DE}
+    .blob{opacity:.55}
+    .pk{fill:#EE78AE} .lv{fill:#E48DBE} .mn{fill:#5CC4A0} .sk{fill:#EE90BA} .bt{fill:#E3A846}
+    .s0{stop-color:#F27FB4} .s1{stop-color:#FF9FCB} .s2{stop-color:#F79AC2}
     @media (prefers-color-scheme: light){
-      .bg{fill:#FFF6FB} .bd{stroke:#FFC9E2} .dot{fill:#FCE1EE}
-      .t1{fill:#5A3A63} .t2{fill:#86668F} .t3{fill:#B69BBE}
-      .pill{fill:#FFFFFF;stroke:#FFC9E2}
-      .paper{fill:#FFFFFF;stroke:#FFD3E7}
-      .hr{stroke:#FBD3E6}
-      .blob{opacity:.40}
-      .pk{fill:#E8559F} .lv{fill:#8B6CE0} .mn{fill:#25A77F} .sk{fill:#3A98D6} .bt{fill:#D9961A}
-      .s0{stop-color:#FF7EB9} .s1{stop-color:#A884FF} .s2{stop-color:#58B7F0}
+      .bg{fill:#FFF0F7} .bd{stroke:#FFCCE3} .dot{fill:#FFDEEE}
+      .t1{fill:#7A3A64} .t2{fill:#AE6B93} .t3{fill:#D29BBB}
+      .pill{fill:#FFFFFF;stroke:#FFCCE3}
+      .paper{fill:#FFFFFF;stroke:#FFD6E9}
+      .hr{stroke:#FFCCE3}
+      .blob{opacity:.5}
+      .pk{fill:#EE78AE} .lv{fill:#E48DBE} .mn{fill:#5CC4A0} .sk{fill:#EE90BA} .bt{fill:#E3A846}
+      .s0{stop-color:#F27FB4} .s1{stop-color:#FF9FCB} .s2{stop-color:#F79AC2}
     }
 """
 
@@ -39,7 +39,9 @@ STITCH = """
 
 REDUCE = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 
-PASTELS = ["#FF9ECF", "#C9B0FF", "#9AD8FF", "#8EF0D0", "#FFE08F", "#FFB89A"]
+PAIR_H = 660  # shared height of the side-by-side about/languages cards
+
+PASTELS = ["#FFB3D6", "#FFC2DF", "#FFD0E6", "#FFCDB8", "#FFE3A3", "#F9BCE0"]
 
 
 def sparkle(x, y, r, color, delay=0.0):
