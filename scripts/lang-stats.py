@@ -6,6 +6,7 @@ Env:
   GITHUB_USER   account to measure (default: unreadcode)
   STATS_TOKEN   optional PAT; when set, private repos you own are counted too
   GITHUB_TOKEN  fallback token (public repos only, avoids rate limits)
+  LANG_DEMO     render from fixed sample numbers instead of the API (for previews)
 """
 import html
 import json
@@ -16,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import FONT, THEME, COMET, REDUCE, write_variants  # noqa: E402
+from theme import FONT, THEME, STITCH, REDUCE, PASTELS, sparkle, heart, dots_pattern, write_variants  # noqa: E402
 
 OUT = sys.argv[1]
 USER = os.environ.get("GITHUB_USER", "unreadcode")
@@ -26,16 +27,22 @@ EXCLUDE_REPOS = {USER}            # the profile repo itself
 EXCLUDE_LANGS = set()             # e.g. {"HTML", "CSS"} to ignore markup
 TOP = 7
 
-COLORS = {  # GitHub linguist colours
-    "Swift": "#F05138", "Rust": "#DEA584", "Go": "#00ADD8", "PHP": "#4F5D95",
-    "Python": "#3572A5", "TypeScript": "#3178C6", "JavaScript": "#F1E05A",
-    "Shell": "#89E051", "CSS": "#663399", "HTML": "#E34C26", "C": "#555555",
-    "C++": "#F34B7D", "Objective-C": "#438EFF", "Kotlin": "#A97BFF", "Java": "#B07219",
-    "Ruby": "#701516", "Vue": "#41B883", "Dockerfile": "#384D54", "Makefile": "#427819",
-    "Lua": "#000080", "Dart": "#00B4AB", "Metal": "#8F14E9", "SCSS": "#C6538C",
-    "Svelte": "#FF3E00", "Zig": "#EC915C", "Nix": "#7E7EFF", "Vim Script": "#199F4B",
+COLORS = {  # pastel takes on the linguist colours
+    "Swift": "#FF9AB0", "Rust": "#FFC29A", "Go": "#8EDCF2", "PHP": "#B7A8FF",
+    "Python": "#9FC2FF", "TypeScript": "#A8B8FF", "JavaScript": "#FFE08F",
+    "Shell": "#A8F0C0", "CSS": "#D7A6FF", "HTML": "#FFB09A", "C": "#CFC6DC",
+    "C++": "#FFA8D0", "Objective-C": "#9FD0FF", "Kotlin": "#CDB3FF", "Java": "#F2C79A",
+    "Ruby": "#FF9A9A", "Vue": "#9AEBC8", "Dockerfile": "#A6C6D6", "Makefile": "#C4E59A",
+    "Lua": "#A3A8F0", "Dart": "#8EE6E0", "Metal": "#D99AFF", "SCSS": "#FFA6CF",
+    "Svelte": "#FFB08F", "Zig": "#FFD09A", "Nix": "#B3B3FF", "Vim Script": "#9AE6B0",
 }
-OTHER = "#6E7681"
+OTHER = "#D8CDE0"
+
+
+def color(name):
+    if name == "Other":
+        return OTHER
+    return COLORS.get(name) or PASTELS[sum(map(ord, name)) % len(PASTELS)]
 
 
 def api(path):
@@ -68,6 +75,9 @@ def repos():
 
 
 def collect():
+    if os.environ.get("LANG_DEMO"):
+        return ({"Swift": 1780000, "Rust": 287000, "TypeScript": 75000, "Python": 59000,
+                 "CSS": 39000, "Shell": 27000, "JavaScript": 7000, "HTML": 4000}, 3)
     totals, n = {}, 0
     for r in repos():
         if r["fork"] or r["name"] in EXCLUDE_REPOS or r["owner"]["login"].lower() != USER.lower():
@@ -96,118 +106,114 @@ def render(totals, nrepos):
     if rest:
         items.append(("Other", rest))
 
-    W = 900
-    PAD = 40
-    BAR_Y, BAR_H = 96, 14
-    COLS = 4
-    ROW_Y0, ROW_H = 148, 46
-    rows = (len(items) + COLS - 1) // COLS
-    SB_Y = ROW_Y0 + rows * ROW_H + 4
-    H = SB_Y + 30
+    W = 440
+    PAD = 30
+    BAR_Y, BAR_H = 112, 22
+    ROW_Y0, ROW_H = 182, 44
+    FOOT_Y = ROW_Y0 + len(items) * ROW_H + 4
+    H = FOOT_Y + 30
     bar_w = W - 2 * PAD
 
-    # stacked bar segments
+    # stacked candy bar segments, with little gaps between flavours
     segs, x = [], PAD
-    for i, (name, v) in enumerate(items):
+    for name, v in items:
         w = bar_w * v / total
-        color = COLORS.get(name, OTHER)
-        segs.append(f'<rect x="{x:.2f}" y="{BAR_Y}" width="{max(w, 0.8):.2f}" height="{BAR_H}" fill="{color}"/>')
+        segs.append(f'<rect x="{x:.2f}" y="{BAR_Y}" width="{max(w, 1):.2f}" height="{BAR_H}" fill="{color(name)}"/>')
         x += w
+    gaps, x = [], PAD
+    for name, v in items[:-1]:
+        x += bar_w * v / total
+        gaps.append(f'<rect x="{x - 1:.2f}" y="{BAR_Y}" width="2" height="{BAR_H}" class="gap"/>')
 
-    # legend
-    cell_w = bar_w / COLS
+    # one row per language: heart · name · bar · percent
+    NAME_W, PCT_W = 112, 52
+    track_x, track_w = PAD + NAME_W, bar_w - NAME_W - PCT_W
     legend = []
     for i, (name, v) in enumerate(items):
-        cx = PAD + (i % COLS) * cell_w
-        cy = ROW_Y0 + (i // COLS) * ROW_H
+        cy = ROW_Y0 + i * ROW_H
         pct = 100 * v / total
-        color = COLORS.get(name, OTHER)
-        mini = (cell_w - 28) * v / items[0][1]
+        c = color(name)
+        mini = track_w * v / items[0][1]
         legend.append(f'''
-  <g class="leg" style="animation-delay:{0.9 + i*0.08:.2f}s" transform="translate({cx:.1f},{cy})">
-    <circle cx="6" cy="-5" r="5" fill="{color}"/>
-    <text x="18" y="0" class="t1" font-size="13.5" font-weight="700">{html.escape(name)}</text>
-    <text x="{cell_w - 28:.1f}" y="0" text-anchor="end" class="t2" font-size="12.5">{pct:.1f}%</text>
-    <rect x="0" y="10" width="{cell_w - 28:.1f}" height="4" rx="2" class="track"/>
-    <rect class="grow" style="animation-delay:{1.0 + i*0.08:.2f}s" x="0" y="10" width="{max(mini, 2):.1f}" height="4" rx="2" fill="{color}"/>
+  <g class="leg" style="animation-delay:{0.9 + i*0.08:.2f}s" transform="translate({PAD},{cy})">
+    {heart(8, -13, .85, c)}
+    <text x="24" y="0" class="t1" font-size="14" font-weight="800">{html.escape(name)}</text>
+    <rect x="{NAME_W}" y="-10" width="{track_w}" height="10" rx="5" class="track"/>
+    <rect class="grow" style="animation-delay:{1.0 + i*0.08:.2f}s" x="{NAME_W}" y="-10" width="{max(mini, 10):.1f}" height="10" rx="5" fill="{c}"/>
+    <text x="{bar_w}" y="0" text-anchor="end" class="t2" font-size="13" font-weight="800">{pct:.1f}%</text>
   </g>''')
 
     top = items[0][0] if items else "—"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     scope = "public + private" if PAT else "public"
-    summary = (f'<tspan class="t1" font-weight="700">{len(totals)}</tspan> languages · '
-               f'<tspan class="t1" font-weight="700">{nrepos}</tspan> repos · '
-               f'<tspan class="t1" font-weight="700">{human(total)}</tspan> of source · '
-               f'top <tspan fill="{COLORS.get(top, OTHER)}" font-weight="700">{html.escape(top)}</tspan>')
+    summary = (f'<tspan class="t1" font-weight="900">{len(totals)}</tspan> langs · '
+               f'<tspan class="t1" font-weight="900">{nrepos}</tspan> repos · '
+               f'<tspan class="t1" font-weight="900">{human(total)}</tspan> · '
+               f'fav <tspan class="pk" font-weight="900">{html.escape(top)}</tspan> ♡')
     alt = ", ".join(f"{k} {100*v/total:.1f}%" for k, v in items)
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Languages: {html.escape(alt)}">
   <defs>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00F0FF"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#FF2BD6"/></linearGradient>
-    <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
-    <filter id="barglow" x="-5%" y="-200%" width="110%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" class="grid"/></pattern>
-    <clipPath id="c"><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14"/></clipPath>
-    <clipPath id="bar"><rect class="reveal" x="{PAD}" y="{BAR_Y}" width="{bar_w}" height="{BAR_H}" rx="7"/></clipPath>
+    {dots_pattern()}
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#9AD8FF"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="candy" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="6" height="14" fill="#fff" opacity=".28"/>
+      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="14 0" dur="1.2s" repeatCount="indefinite" additive="sum"/>
+    </pattern>
+    <pattern id="tapeStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#fff"/></pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+    <clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="26"/></clipPath>
+    <clipPath id="bar"><rect class="reveal" x="{PAD}" y="{BAR_Y}" width="{bar_w}" height="{BAR_H}" rx="{BAR_H/2}"/></clipPath>
   </defs>
   <style>
     text{{font-family:{FONT};white-space:pre}}
     {THEME}
-    {COMET}
-    .bar{{fill:#161B22}} .sb{{fill:#161B22}} .track{{fill:#21262D}} .sbt{{fill:#9DA7B3;font-size:11.5px}} .mode{{fill:#0D1117;font-size:11.5px;font-weight:800}}
+    {STITCH}
+    .track{{fill:#352B4A}} .gap{{fill:#1F1A2E}} .barbd{{stroke:#5A4672}}
     @media (prefers-color-scheme: light){{
-      .bar{{fill:#EAEEF2}} .sb{{fill:#EAEEF2}} .track{{fill:#E1E5EA}} .sbt{{fill:#57606A}}
+      .track{{fill:#FCE4F0}} .gap{{fill:#FFFFFF}} .barbd{{stroke:#FFC9E2}}
     }}
     .reveal{{transform-box:fill-box;transform-origin:left center;animation:reveal 1.4s cubic-bezier(.2,.8,.2,1) .3s both}}
     @keyframes reveal{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-    .shine{{animation:shine 4.5s ease-in-out 1.8s infinite}}
-    @keyframes shine{{0%{{transform:translateX(-160px)}}60%,100%{{transform:translateX({bar_w + 40}px)}}}}
     .leg{{opacity:0;animation:in .5s ease both}}
     @keyframes in{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1}}}}
     .grow{{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}}
     @keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
     .breathe{{animation:breathe 6s ease-in-out infinite alternate}}
-    @keyframes breathe{{from{{opacity:.10}}to{{opacity:.22}}}}
+    @keyframes breathe{{from{{opacity:.14}}to{{opacity:.3}}}}
     {REDUCE}
   </style>
 
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" class="bg"/>
-    <circle class="breathe" cx="{W-80}" cy="40" r="150" fill="#00F0FF" filter="url(#blur)"/>
-    <circle class="breathe" cx="120" cy="{H}" r="130" fill="#FF2BD6" filter="url(#blur)" style="animation-delay:-3s"/>
-    <rect width="{W}" height="{H}" fill="url(#grid)" opacity=".45"/>
-    <rect width="{W}" height="40" class="bar"/>
-    <rect x="0" y="{SB_Y}" width="{W}" height="{H-SB_Y}" class="sb"/>
+    <circle class="breathe" cx="{W-40}" cy="40" r="130" fill="#9AD8FF" filter="url(#blur)"/>
+    <circle class="breathe" cx="60" cy="{H-40}" r="120" fill="#FF9ECF" filter="url(#blur)" style="animation-delay:-3s"/>
+    <rect width="{W}" height="{H}" fill="url(#dots)"/>
   </g>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="26" fill="none" class="bd" stroke-width="1.2"/>
+  <rect class="stitch" x="6" y="6" width="{W-12}" height="{H-12}" rx="22" fill="none" stroke="url(#edge)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity=".85"/>
+  <g transform="rotate(4 {W/2} 18)"><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="#9AD8FF" opacity=".6"/><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="url(#tapeStripe)" opacity=".35"/></g>
 
-  <circle cx="24" cy="20" r="5.5" fill="#FF5F57"/><circle cx="43" cy="20" r="5.5" fill="#FEBC2E"/><circle cx="62" cy="20" r="5.5" fill="#28C840"/>
-  <text x="{W/2}" y="25" text-anchor="middle" font-size="12" class="t3">github-linguist --breakdown ~/src</text>
+  <text x="{PAD}" y="62" font-size="19" font-weight="900" class="t1"><tspan class="bt">✧</tspan> languages I speak <tspan class="pk">♡</tspan></text>
+  <text x="{PAD}" y="88" font-size="13" font-weight="700" class="t2">{summary}</text>
+  {sparkle(W-44, 52, 8, "#FFE08F", .4)}
+  {sparkle(W-64, 74, 4.5, "#FF9ECF", 1.5)}
 
-  <text x="{PAD}" y="74" font-size="13" class="t2"><tspan fill="#3FB950">❯</tspan> {summary}</text>
-
-  <!-- stacked bar -->
+  <!-- candy bar -->
   <g clip-path="url(#bar)">
-    <g filter="url(#barglow)" opacity=".55">{"".join(segs)}</g>
     {"".join(segs)}
-    <rect class="shine" x="{PAD}" y="{BAR_Y}" width="120" height="{BAR_H}" fill="url(#shine)" opacity=".5"/>
+    {"".join(gaps)}
+    <rect x="{PAD}" y="{BAR_Y}" width="{bar_w}" height="{BAR_H}" fill="url(#candy)"/>
+    <rect x="{PAD}" y="{BAR_Y}" width="{bar_w}" height="{BAR_H}" fill="url(#gloss)"/>
   </g>
+  <rect x="{PAD - 3}" y="{BAR_Y - 3}" width="{bar_w + 6}" height="{BAR_H + 6}" rx="{BAR_H/2 + 3}" fill="none" class="barbd" stroke-width="1.5"/>
 
   {"".join(legend)}
 
-  <g transform="translate(0,{SB_Y})">
-    <rect x="12" y="6" width="58" height="18" rx="9" fill="#A855F7"/>
-    <text x="41" y="19" text-anchor="middle" class="mode">STATS</text>
-    <text x="84" y="19" class="sbt">by bytes of code · {scope} repos · forks excluded</text>
-    <text x="{W-20}" y="19" text-anchor="end" class="sbt">updated {today}</text>
-  </g>
-
-  <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" class="bd"/>
-  <rect class="comet" x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="url(#edge)" stroke-width="1.6" pathLength="1000" stroke-dasharray="140 860" stroke-linecap="round" filter="url(#glow)"/>
+  <text x="{W/2}" y="{FOOT_Y + 6}" text-anchor="middle" font-size="11.5" font-weight="700" class="t3">by bytes · {scope} repos · no forks · {today}  (=^･ω･^=)</text>
 </svg>
 '''
-    os.makedirs(OUT, exist_ok=True)
     write_variants(OUT, "languages.svg", svg)
     print(alt)
 

@@ -26,13 +26,19 @@ jobs:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
         run: python3 scripts/lang-stats.py dist
 
+      - name: Generate diary, activity & omikuji cards
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/diary.py dist
+
       - name: Generate snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#A855F7&color_dots=#EBEDF0,#D8C4FA,#B48CF5,#8A4FE8,#6F42C1
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#00F0FF&color_dots=#161B22,#0B3A4A,#0E6B85,#22A6C7,#00F0FF
+            dist/github-snake.svg?color_snake=#FF7EB9&color_dots=#FDF0F6,#FFD1E6,#FFA8D2,#E88FD8,#B07CF0
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#FFB3DA&color_dots=#1E1A2B,#4A3366,#7A4F9E,#B57AD6,#FF9ECF
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
