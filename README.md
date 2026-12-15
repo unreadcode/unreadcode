@@ -1,54 +1,90 @@
-<img src="https://github.com/unreadcode/unreadcode/blob/master/svg.svg"/>
-
-<h3> 👨🏻‍💻 &nbsp;About Me </h3>
-
-- 🤔 &nbsp; I'm a software developer
-- 🌏 &nbsp; I come from Changsha, China
-- 💼 &nbsp; A phper & Gopher
-- 📫 &nbsp; [i@unreadcode.com](mailto:i@unreadcode.com)
-
-<h3> 🛠 &nbsp;Tech Stack</h3>
-
-- 💻 &nbsp;
-  ![PHP](https://img.shields.io/badge/-PHP-333333?style=flat&logo=php)
-  ![Node.js](https://img.shields.io/badge/-Node.js-333333?style=flat&logo=node.js)
-  ![Go](https://img.shields.io/badge/-Go-333333?style=flat&logo=go)
-  ![Python](https://img.shields.io/badge/-Python-333333?style=flat&logo=python)
-
-- 🌐 &nbsp;
-  ![HTML5](https://img.shields.io/badge/-HTML5-333333?style=flat&logo=HTML5)
-  ![CSS](https://img.shields.io/badge/-CSS-333333?style=flat&logo=CSS3&logoColor=1572B6)
-  ![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
-  ![Typescript](https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript)
-  ![Vue.js](https://img.shields.io/badge/-Vue.js-333333?style=flat&logo=vue.js)
-  ![Uniapp](https://img.shields.io/badge/-Uniapp-333333?style=flat&logo=uniapp)
-
-- 🛢 &nbsp;
-  ![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
-  ![Redis](https://img.shields.io/badge/-Redis-333333?style=flat&logo=redis)
-  ![MongoDB](https://img.shields.io/badge/-MongoDB-333333?style=flat&logo=mongodb)
-- ⚙️ &nbsp;
-  ![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
-  ![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
-  ![Markdown](https://img.shields.io/badge/-Markdown-333333?style=flat&logo=markdown)
-- 🔧 &nbsp;
-  ![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=visual-studio-code&logoColor=007ACC)
-  ![PhpStorm](https://img.shields.io/badge/-PhpStorm-333333?style=flat&logo=phpstorm)
-  ![Goland](https://img.shields.io/badge/-Goland-333333?style=flat&logo=goland)
-  ![HbuildX](https://img.shields.io/badge/-HbuildX-333333?style=flat&logo=hbuildx)
-
-<br/>
-
-<a href="https://github.com/unreadcode">
-  <img height="180em" src="https://github-readme-stats.vercel.app/api?username=unreadcode&theme=buefy&show_icons=true" />
-  <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=unreadcode&theme=buefy&layout=compact" />
-</a>
-
-<br/>
-
-<h3> 🤝🏻 &nbsp;Connect with Me </h3>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg"/>
+    <img src="./assets/banner-dark.svg" width="100%" alt="unreadcode — Backend Engineer → Native macOS & Systems Builder"/>
+  </picture>
+</p>
 
 <p align="center">
-<a href="https://www.unreadcode.com/" target="_blank"><img alt="Website" src="https://img.shields.io/badge/Website-www.unreadcode.com-blue?style=flat-square&logo=google-chrome"></a>
-<a href="mailto:i@unreadcode.com"><img alt="Email" src="https://img.shields.io/badge/Email-i@unreadcode.com-blue?style=flat-square&logo=gmail"></a>
+  <a href="mailto:i@unreadcode.com"><img src="https://img.shields.io/badge/mail-i%40unreadcode.com-A855F7?style=flat-square&logo=maildotru&logoColor=white&labelColor=0D1117" alt="Mail"/></a>
+  <a href="https://github.com/unreadcode?tab=followers"><img src="https://img.shields.io/github/followers/unreadcode?style=flat-square&logo=github&label=followers&color=FF2BD6&labelColor=0D1117" alt="GitHub Followers"/></a>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg"/>
+  <img src="./assets/divider-dark.svg" width="100%" alt=""/>
+</picture>
+
+#### `$ nvim -O ~/.config/*.toml`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/config-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/config-light.svg"/>
+    <img src="./assets/config-dark.svg" width="100%" alt="unreadcode.toml — handle unreadcode, home /dev/null; roots PHP, Go, Python, MySQL, Redis, Linux, Docker; now Swift 6, AppKit, SwiftUI, Rust, WebAssembly, Agents, MCP"/>
+  </picture>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg"/>
+  <img src="./assets/divider-dark.svg" width="100%" alt=""/>
+</picture>
+
+#### `$ ls ~/featured`
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/unreadcode/refbin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-refbin-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-refbin-light.svg"/><img src="./assets/card-refbin-dark.svg" width="100%" alt="Refbin"/></picture></a>
+      <p align="center">
+        <a href="https://github.com/unreadcode/refbin/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/refbin?style=flat-square&logo=github&label=stars&color=00F0FF&labelColor=0D1117" alt="stars"/></a>
+      </p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/unreadcode/3am-in-prod"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-3am-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-3am-light.svg"/><img src="./assets/card-3am-dark.svg" width="100%" alt="3am-in-prod"/></picture></a>
+      <p align="center">
+        <a href="https://github.com/unreadcode/3am-in-prod/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/3am-in-prod?style=flat-square&logo=github&label=stars&color=FF4D4D&labelColor=0D1117" alt="stars"/></a>
+        <a href="https://unreadcode.github.io/3am-in-prod/"><img src="https://img.shields.io/badge/play-online-F0B429?style=flat-square&logo=webassembly&logoColor=white&labelColor=0D1117" alt="Play online"/></a>
+      </p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/unreadcode/sail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sail-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-sail-light.svg"/><img src="./assets/card-sail-dark.svg" width="100%" alt="Sail"/></picture></a>
+      <p align="center">
+        <a href="https://github.com/unreadcode/sail/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/sail?style=flat-square&logo=github&label=stars&color=58A6FF&labelColor=0D1117" alt="stars"/></a>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg"/>
+  <img src="./assets/divider-dark.svg" width="100%" alt=""/>
+</picture>
+
+#### `$ which --all stack`
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=swift,rust,wasm,go,python,php,ts,linux,docker,mysql,redis,apple&perline=6" alt="Swift, Rust, WebAssembly, Go, Python, PHP, TypeScript, Linux, Docker, MySQL, Redis, Apple"/>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg"/>
+  <img src="./assets/divider-dark.svg" width="100%" alt=""/>
+</picture>
+
+#### `$ git log --graph | snake`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unreadcode/unreadcode/output/github-snake-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/unreadcode/unreadcode/output/github-snake.svg"/>
+    <img alt="contribution snake" src="https://raw.githubusercontent.com/unreadcode/unreadcode/output/github-snake.svg"/>
+  </picture>
+</p>
+
+<p align="center"><sub><code>exit 0</code></sub></p>

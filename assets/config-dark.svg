@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="900" height="342" viewBox="0 0 900 342" role="img" aria-label="unreadcode.toml and now.toml">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00F0FF"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#FF2BD6"/></linearGradient>
+    <linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#A855F7" stop-opacity=".24"/><stop offset="1" stop-color="#A855F7" stop-opacity=".02"/></linearGradient>
+    <filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" class="grid"/></pattern>
+    <clipPath id="c"><rect x=".5" y=".5" width="899" height="341" rx="14"/></clipPath>
+  </defs>
+  <style>
+    text{font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,"PingFang SC",monospace;font-size:14px;white-space:pre}
+    
+    .bg{fill:#0D1117} .bd{stroke:#30363D} .grid{stroke:#1B2230}
+    .t1{fill:#E6EDF3} .t2{fill:#9DA7B3} .t3{fill:#6E7681}
+    .pill{fill:#161B22;stroke:#30363D}
+    .hr{stroke:#21262D}
+    .blob{opacity:.22}
+    .rain{fill:#00F0FF;opacity:.32}
+    .s0{stop-color:#E6EDF3} .s1{stop-color:#7DF9FF}
+    @media not all{
+      .bg{fill:#F6F8FA} .bd{stroke:#D0D7DE} .grid{stroke:#E6EAEF}
+      .t1{fill:#1F2328} .t2{fill:#4B535D} .t3{fill:#818B98}
+      .pill{fill:#FFFFFF;stroke:#D0D7DE}
+      .hr{stroke:#D8DEE4}
+      .blob{opacity:.10}
+      .rain{fill:#0969DA;opacity:.22}
+      .s0{stop-color:#1F2328} .s1{stop-color:#6F42C1}
+    }
+
+    
+    .comet{animation:comet 7s linear infinite}
+    .comet.b{animation-delay:-3.5s}
+    @keyframes comet{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+
+    .bar{fill:#161B22} .gut{fill:#0B0F15} .tab{fill:#0D1117} .split{stroke:#30363D}
+    .ln{fill:#484F58} .tl{fill:#A855F7;opacity:.6}
+    .k{fill:#7DF9FF} .op{fill:#6E7681} .st{fill:#A5F3A1} .br{fill:#C084FC} .sec{fill:#FF6AD5;font-weight:700} .cm{fill:#6E7681;font-style:italic}
+    .sb{fill:#161B22} .sbt{fill:#9DA7B3;font-size:11.5px} .mode{fill:#0D1117;font-size:11.5px;font-weight:800} .pos{fill:#C084FC}
+    @media not all{
+      .bar{fill:#EAEEF2} .gut{fill:#EFF2F5} .tab{fill:#F6F8FA} .split{stroke:#D0D7DE}
+      .ln{fill:#A0A8B1}
+      .k{fill:#0550AE} .op{fill:#6E7781} .st{fill:#116329} .br{fill:#8250DF} .sec{fill:#BF3989} .cm{fill:#8C959F}
+      .sb{fill:#EAEEF2} .sbt{fill:#57606A} .pos{fill:#8250DF}
+    }
+    .row{opacity:0;animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+    .hl{animation:hl 15s steps(1) 2.4s infinite}
+    @keyframes hl{0.00%,8.32%{transform:translate(0px,44px)}8.33%,16.66%{transform:translate(0px,66px)}16.67%,24.99%{transform:translate(0px,88px)}25.00%,33.32%{transform:translate(0px,154px)}33.33%,41.66%{transform:translate(0px,176px)}41.67%,49.99%{transform:translate(0px,198px)}50.00%,58.32%{transform:translate(450px,44px)}58.33%,66.66%{transform:translate(450px,66px)}66.67%,74.99%{transform:translate(450px,88px)}75.00%,83.32%{transform:translate(450px,154px)}83.33%,91.66%{transform:translate(450px,176px)}91.67%,99.99%{transform:translate(450px,198px)}}
+    .blink{animation:blink 1s steps(1) infinite}
+    @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+    .breathe{animation:breathe 6s ease-in-out infinite alternate}
+    @keyframes breathe{from{opacity:.10}to{opacity:.22}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+  </style>
+
+  <g clip-path="url(#c)">
+    <rect width="900" height="342" class="bg"/>
+    <circle class="breathe" cx="840" cy="312" r="150" fill="#A855F7" filter="url(#blur)"/>
+    <circle class="breathe" cx="80" cy="60" r="110" fill="#00F0FF" filter="url(#blur)" style="animation-delay:-3s"/>
+    <rect width="900" height="342" fill="url(#grid)" opacity=".45"/>
+
+    <!-- title bar + tabs -->
+    <rect width="900" height="40" class="bar"/>
+    <rect x="86" y="8" width="196" height="32" rx="6" class="tab"/>
+    <rect x="86" y="8" width="196" height="2" fill="url(#edge)"/>
+    <text x="102" y="29" font-size="12" class="t1"><tspan fill="#F0B429">⚙</tspan> unreadcode.toml</text>
+    <text x="268" y="29" font-size="12" text-anchor="end" class="t3">×</text>
+    <text x="300" y="29" font-size="12" class="t3"><tspan fill="#7DF9FF">⚙</tspan> now.toml</text>
+    <text x="880" y="26" font-size="11" text-anchor="end" class="t3">nvim — :vsplit</text>
+
+    <!-- gutters + split -->
+    <rect x="0" y="40" width="44" height="272" class="gut"/>
+    <rect x="450" y="40" width="44" height="272" class="gut"/>
+    <line x1="450" y1="40" x2="450" y2="312" class="split"/>
+
+    <!-- cursor-line highlight (walks both panes) -->
+    <g class="hl">
+      <rect x="44" y="56" width="406" height="22" fill="url(#hl)"/>
+      <rect x="44" y="56" width="2" height="22" fill="#A855F7"/>
+    </g>
+
+    <!-- status bar -->
+    <rect x="0" y="312" width="900" height="30" class="sb"/>
+  </g>
+
+  <text x="32" y="72" text-anchor="end" class="ln">1</text><text x="50" y="72" class="row" style="animation-delay:0.20s"><tspan class="cm"># ~/.config/unreadcode.toml</tspan></text><text x="32" y="94" text-anchor="end" class="ln">2</text><text x="50" y="94" class="row" style="animation-delay:0.32s"><tspan class="br">[</tspan><tspan class="sec">user</tspan><tspan class="br">]</tspan></text><text x="32" y="116" text-anchor="end" class="ln">3</text><text x="50" y="116" class="row" style="animation-delay:0.44s"><tspan class="k">handle</tspan><tspan class="op"> = </tspan><tspan class="st">"unreadcode"</tspan></text><text x="32" y="138" text-anchor="end" class="ln">4</text><text x="50" y="138" class="row" style="animation-delay:0.56s"><tspan class="k">role  </tspan><tspan class="op"> = </tspan><tspan class="st">"Backend → Native macOS &amp; Systems"</tspan></text><text x="32" y="160" text-anchor="end" class="ln">5</text><text x="50" y="160" class="row" style="animation-delay:0.68s"><tspan class="k">home  </tspan><tspan class="op"> = </tspan><tspan class="st">"/dev/null"</tspan></text><text x="32" y="182" text-anchor="end" class="ln">6</text><text x="32" y="204" text-anchor="end" class="ln">7</text><text x="50" y="204" class="row" style="animation-delay:0.92s"><tspan class="br">[</tspan><tspan class="sec">roots</tspan><tspan class="br">]</tspan><tspan class="cm">  # where I came from</tspan></text><text x="32" y="226" text-anchor="end" class="ln">8</text><text x="50" y="226" class="row" style="animation-delay:1.04s"><tspan class="k">langs</tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"PHP"</tspan><tspan class="op">, </tspan><tspan class="st">"Go"</tspan><tspan class="op">, </tspan><tspan class="st">"Python"</tspan><tspan class="br">]</tspan></text><text x="32" y="248" text-anchor="end" class="ln">9</text><text x="50" y="248" class="row" style="animation-delay:1.16s"><tspan class="k">data </tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"MySQL"</tspan><tspan class="op">, </tspan><tspan class="st">"Redis"</tspan><tspan class="br">]</tspan></text><text x="32" y="270" text-anchor="end" class="ln">10</text><text x="50" y="270" class="row" style="animation-delay:1.28s"><tspan class="k">ops  </tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"Linux"</tspan><tspan class="op">, </tspan><tspan class="st">"Docker"</tspan><tspan class="br">]</tspan></text><text x="32" y="292" text-anchor="end" class="tl">~</text>
+  <text x="482" y="72" text-anchor="end" class="ln">1</text><text x="500" y="72" class="row" style="animation-delay:0.90s"><tspan class="cm"># what I&#x27;m building right now</tspan></text><text x="482" y="94" text-anchor="end" class="ln">2</text><text x="500" y="94" class="row" style="animation-delay:1.02s"><tspan class="br">[</tspan><tspan class="sec">now</tspan><tspan class="br">]</tspan></text><text x="482" y="116" text-anchor="end" class="ln">3</text><text x="500" y="116" class="row" style="animation-delay:1.14s"><tspan class="k">macos  </tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"Swift 6"</tspan><tspan class="op">, </tspan><tspan class="st">"AppKit"</tspan><tspan class="op">, </tspan><tspan class="st">"SwiftUI"</tspan><tspan class="br">]</tspan></text><text x="482" y="138" text-anchor="end" class="ln">4</text><text x="500" y="138" class="row" style="animation-delay:1.26s"><tspan class="k">systems</tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"Rust"</tspan><tspan class="op">, </tspan><tspan class="st">"WebAssembly"</tspan><tspan class="br">]</tspan></text><text x="482" y="160" text-anchor="end" class="ln">5</text><text x="500" y="160" class="row" style="animation-delay:1.38s"><tspan class="k">ai     </tspan><tspan class="op"> = </tspan><tspan class="br">[</tspan><tspan class="st">"Agents"</tspan><tspan class="op">, </tspan><tspan class="st">"MCP servers"</tspan><tspan class="br">]</tspan></text><text x="482" y="182" text-anchor="end" class="ln">6</text><text x="482" y="204" text-anchor="end" class="ln">7</text><text x="500" y="204" class="row" style="animation-delay:1.62s"><tspan class="br">[</tspan><tspan class="sec">shipping</tspan><tspan class="br">]</tspan></text><text x="482" y="226" text-anchor="end" class="ln">8</text><text x="500" y="226" class="row" style="animation-delay:1.74s"><tspan class="k">refbin     </tspan><tspan class="op"> = </tspan><tspan class="st">"reference library"</tspan></text><text x="482" y="248" text-anchor="end" class="ln">9</text><text x="500" y="248" class="row" style="animation-delay:1.86s"><tspan class="k">3am-in-prod</tspan><tspan class="op"> = </tspan><tspan class="st">"outage simulator"</tspan></text><text x="482" y="270" text-anchor="end" class="ln">10</text><text x="500" y="270" class="row" style="animation-delay:1.98s"><tspan class="k">sail       </tspan><tspan class="op"> = </tspan><tspan class="st">"sing-box client"</tspan></text><text x="482" y="292" text-anchor="end" class="tl">~</text>
+
+  <!-- status bar content (lualine-ish) -->
+  <g transform="translate(0,312)">
+    <rect x="12" y="6" width="70" height="18" rx="9" fill="#00F0FF"/>
+    <text x="47" y="19" text-anchor="middle" class="mode">NORMAL</text>
+    <text x="96" y="19" class="sbt"><tspan fill="#A855F7">⎇</tspan> main   unreadcode.toml │ now.toml</text>
+    <text x="880" y="19" text-anchor="end" class="sbt">2 buffers · toml · utf-8 · LF   <tspan class="pos">0 errors</tspan></text>
+  </g>
+
+  <rect x=".5" y=".5" width="899" height="341" rx="14" fill="none" class="bd"/>
+  <rect class="comet" x=".5" y=".5" width="899" height="341" rx="14" fill="none" stroke="url(#edge)" stroke-width="1.6" pathLength="1000" stroke-dasharray="140 860" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="24" cy="20" r="5.5" fill="#FF5F57"/><circle cx="43" cy="20" r="5.5" fill="#FEBC2E"/><circle cx="62" cy="20" r="5.5" fill="#28C840"/>
+</svg>
