@@ -16,7 +16,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import FONT, THEME, STITCH, REDUCE, sparkle, heart, dots_pattern, write_variants  # noqa: E402
+from theme import winter, snow, snow_css, FONT, THEME, STITCH, REDUCE, sparkle, heart, dots_pattern, write_variants  # noqa: E402
 
 OUT = sys.argv[1]
 USER = os.environ.get("GITHUB_USER", "unreadcode")
@@ -98,6 +98,7 @@ def frame(w, h, body, label, blob1="#FF9ECF", blob2="#FFB8DC", tape_col=None, ex
     {THEME}
     {STITCH}
     {BASE_CSS}
+    {snow_css(h) if winter() else ""}
     {extra_css}
     {REDUCE}
   </style>
@@ -106,6 +107,7 @@ def frame(w, h, body, label, blob1="#FF9ECF", blob2="#FFB8DC", tape_col=None, ex
     <circle class="breathe" cx="{w-50}" cy="40" r="130" fill="{blob1}" filter="url(#blur)"/>
     <circle class="breathe" cx="60" cy="{h-30}" r="120" fill="{blob2}" filter="url(#blur)" style="animation-delay:-3s"/>
     <rect width="{w}" height="{h}" fill="url(#dots)"/>
+    {snow(max(8, w // 50), w, h, seed=w + h) if winter() else ""}
   </g>
   <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="26" fill="none" class="bd" stroke-width="1.2"/>
   <rect class="stitch" x="6" y="6" width="{w-12}" height="{h-12}" rx="22" fill="none" stroke="url(#edge)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity=".85"/>
