@@ -17,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import FONT, THEME, STITCH, REDUCE, PASTELS, sparkle, heart, dots_pattern, write_variants  # noqa: E402
+from theme import PAIR_H, FONT, THEME, STITCH, REDUCE, PASTELS, sparkle, heart, dots_pattern, write_variants  # noqa: E402
 
 OUT = sys.argv[1]
 USER = os.environ.get("GITHUB_USER", "unreadcode")
@@ -27,16 +27,16 @@ EXCLUDE_REPOS = {USER}            # the profile repo itself
 EXCLUDE_LANGS = set()             # e.g. {"HTML", "CSS"} to ignore markup
 TOP = 7
 
-COLORS = {  # pastel takes on the linguist colours
-    "Swift": "#FF9AB0", "Rust": "#FFC29A", "Go": "#8EDCF2", "PHP": "#B7A8FF",
-    "Python": "#9FC2FF", "TypeScript": "#A8B8FF", "JavaScript": "#FFE08F",
-    "Shell": "#A8F0C0", "CSS": "#D7A6FF", "HTML": "#FFB09A", "C": "#CFC6DC",
-    "C++": "#FFA8D0", "Objective-C": "#9FD0FF", "Kotlin": "#CDB3FF", "Java": "#F2C79A",
-    "Ruby": "#FF9A9A", "Vue": "#9AEBC8", "Dockerfile": "#A6C6D6", "Makefile": "#C4E59A",
-    "Lua": "#A3A8F0", "Dart": "#8EE6E0", "Metal": "#D99AFF", "SCSS": "#FFA6CF",
-    "Svelte": "#FFB08F", "Zig": "#FFD09A", "Nix": "#B3B3FF", "Vim Script": "#9AE6B0",
+COLORS = {  # all-pink pastel family, one gentle shade per language
+    "Swift": "#FF8FBF", "Rust": "#FFB48F", "Go": "#FFC7DD", "PHP": "#F2A6D2",
+    "Python": "#FFD08F", "TypeScript": "#F7A1C4", "JavaScript": "#FFE3A3",
+    "Shell": "#FFB8C8", "CSS": "#F5B5E6", "HTML": "#FFC2A6", "C": "#E8C4D4",
+    "C++": "#FF9EB8", "Objective-C": "#FFCCE0", "Kotlin": "#F0B0DA", "Java": "#FFCFA8",
+    "Ruby": "#FF9A9A", "Vue": "#FFD6C2", "Dockerfile": "#EBC6D6", "Makefile": "#F5D6B8",
+    "Lua": "#F2B8E0", "Dart": "#FFC4C4", "Metal": "#F0A8D8", "SCSS": "#FFA6CF",
+    "Svelte": "#FFB08F", "Zig": "#FFD09A", "Nix": "#F2C2E6", "Vim Script": "#FFD1DC",
 }
-OTHER = "#D8CDE0"
+OTHER = "#EBD3DF"
 
 
 def color(name):
@@ -109,9 +109,10 @@ def render(totals, nrepos):
     W = 440
     PAD = 30
     BAR_Y, BAR_H = 112, 22
-    ROW_Y0, ROW_H = 182, 44
-    FOOT_Y = ROW_Y0 + len(items) * ROW_H + 4
-    H = FOOT_Y + 30
+    H = PAIR_H                      # same height as the about-me card beside it
+    FOOT_Y = H - 30
+    ROW_Y0 = 188
+    ROW_H = min(56, (FOOT_Y - 26 - ROW_Y0) / max(len(items) - 1, 1))
     bar_w = W - 2 * PAD
 
     # stacked candy bar segments, with little gaps between flavours
@@ -136,7 +137,7 @@ def render(totals, nrepos):
         mini = track_w * v / items[0][1]
         legend.append(f'''
   <g class="leg" style="animation-delay:{0.9 + i*0.08:.2f}s" transform="translate({PAD},{cy})">
-    {heart(8, -13, .85, c)}
+    {heart(8, -11, .85, c)}
     <text x="24" y="0" class="t1" font-size="14" font-weight="800">{html.escape(name)}</text>
     <rect x="{NAME_W}" y="-10" width="{track_w}" height="10" rx="5" class="track"/>
     <rect class="grow" style="animation-delay:{1.0 + i*0.08:.2f}s" x="{NAME_W}" y="-10" width="{max(mini, 10):.1f}" height="10" rx="5" fill="{c}"/>
@@ -155,7 +156,7 @@ def render(totals, nrepos):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Languages: {html.escape(alt)}">
   <defs>
     {dots_pattern()}
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#9AD8FF"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#FFB3D6"/><stop offset="1" stop-color="#FFB8DC"/></linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <pattern id="candy" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <rect width="6" height="14" fill="#fff" opacity=".28"/>
@@ -170,7 +171,7 @@ def render(totals, nrepos):
     text{{font-family:{FONT};white-space:pre}}
     {THEME}
     {STITCH}
-    .track{{fill:#352B4A}} .gap{{fill:#1F1A2E}} .barbd{{stroke:#5A4672}}
+    .track{{fill:#FFD9EA}} .gap{{fill:#FFF6FA}} .barbd{{stroke:#FFC4DE}}
     @media (prefers-color-scheme: light){{
       .track{{fill:#FCE4F0}} .gap{{fill:#FFFFFF}} .barbd{{stroke:#FFC9E2}}
     }}
@@ -181,19 +182,19 @@ def render(totals, nrepos):
     .grow{{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}}
     @keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
     .breathe{{animation:breathe 6s ease-in-out infinite alternate}}
-    @keyframes breathe{{from{{opacity:.14}}to{{opacity:.3}}}}
+    @keyframes breathe{{from{{opacity:.22}}to{{opacity:.42}}}}
     {REDUCE}
   </style>
 
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" class="bg"/>
-    <circle class="breathe" cx="{W-40}" cy="40" r="130" fill="#9AD8FF" filter="url(#blur)"/>
+    <circle class="breathe" cx="{W-40}" cy="40" r="130" fill="#FFB8DC" filter="url(#blur)"/>
     <circle class="breathe" cx="60" cy="{H-40}" r="120" fill="#FF9ECF" filter="url(#blur)" style="animation-delay:-3s"/>
     <rect width="{W}" height="{H}" fill="url(#dots)"/>
   </g>
   <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="26" fill="none" class="bd" stroke-width="1.2"/>
   <rect class="stitch" x="6" y="6" width="{W-12}" height="{H-12}" rx="22" fill="none" stroke="url(#edge)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity=".85"/>
-  <g transform="rotate(4 {W/2} 18)"><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="#9AD8FF" opacity=".6"/><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="url(#tapeStripe)" opacity=".35"/></g>
+  <g transform="rotate(4 {W/2} 18)"><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="#FFB8DC" opacity=".6"/><rect x="{W/2-43}" y="6" width="86" height="22" rx="3" fill="url(#tapeStripe)" opacity=".35"/></g>
 
   <text x="{PAD}" y="62" font-size="19" font-weight="900" class="t1"><tspan class="bt">✧</tspan> languages I speak <tspan class="pk">♡</tspan></text>
   <text x="{PAD}" y="88" font-size="13" font-weight="700" class="t2">{summary}</text>

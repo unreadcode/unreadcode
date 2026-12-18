@@ -65,7 +65,7 @@ query($login:String!){
 
 
 # ───────────────────────────── shared chrome ─────────────────────────────
-EDGE = '<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#9AD8FF"/></linearGradient>'
+EDGE = '<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#FFB3D6"/><stop offset="1" stop-color="#FFB8DC"/></linearGradient>'
 TAPE_DEF = '<pattern id="tapeStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#fff"/></pattern>'
 BASE_CSS = """
     .row{opacity:0;animation:in .5s cubic-bezier(.2,.7,.2,1) both}
@@ -73,13 +73,13 @@ BASE_CSS = """
     .grow{transform-box:fill-box;transform-origin:center bottom;animation:growY .9s cubic-bezier(.2,.8,.2,1) both}
     @keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
     .breathe{animation:breathe 6s ease-in-out infinite alternate}
-    @keyframes breathe{from{opacity:.14}to{opacity:.3}}
-    .track{fill:#352B4A} .ink{fill:#FF6FAE}
+    @keyframes breathe{from{opacity:.22}to{opacity:.42}}
+    .track{fill:#FFD9EA} .ink{fill:#FF6FAE}
     @media (prefers-color-scheme: light){ .track{fill:#FCE4F0} .ink{fill:#E8407F} }
 """
 
 
-def frame(w, h, body, label, blob1="#FF9ECF", blob2="#9AD8FF", tape_col=None, extra_defs="", extra_css=""):
+def frame(w, h, body, label, blob1="#FF9ECF", blob2="#FFB8DC", tape_col=None, extra_defs="", extra_css=""):
     tape = ""
     if tape_col:
         tape = (f'<g transform="rotate(-3 {w/2} 18)"><rect x="{w/2-43}" y="6" width="86" height="22" rx="3" fill="{tape_col}" opacity=".6"/>'
@@ -148,9 +148,9 @@ def diary():
     tiles = [
         ("contributions", cal["totalContributions"], "past year", "#FF9ECF", "♡"),
         ("current streak", cur, "days in a row", "#FFB89A", "✦"),
-        ("longest streak", longest, "days", "#C9B0FF", "☾"),
+        ("longest streak", longest, "days", "#FFB3D6", "☾"),
         ("stars earned", stars, f"{u['repositories']['totalCount']} repos", "#FFE08F", "★"),
-        ("pull requests", cc["totalPullRequestContributions"], "past year", "#8EF0D0", "✿"),
+        ("pull requests", cc["totalPullRequestContributions"], "past year", "#FFCDB8", "✿"),
     ]
     return tiles, weekly
 
@@ -167,7 +167,7 @@ def render_diary(tiles, weekly):
     <rect width="{tw:.1f}" height="104" rx="20" class="paper" stroke-width="1.4"/>
     <rect width="{tw:.1f}" height="104" rx="20" fill="{col}" opacity=".13"/>
     <circle cx="26" cy="26" r="13" fill="{col}" opacity=".35"/>
-    <text x="26" y="31" text-anchor="middle" font-size="14" font-weight="900" fill="{col}">{icon}</text>
+    <text x="26" y="31" text-anchor="middle" font-size="14" font-weight="900" class="pk">{icon}</text>
     <text x="{tw/2:.1f}" y="68" text-anchor="middle" font-size="30" font-weight="900" class="t1">{fmt(val)}</text>
     <text x="{tw/2:.1f}" y="87" text-anchor="middle" font-size="12" font-weight="800" class="t2">{label}</text>
     <text x="{tw-14:.1f}" y="30" text-anchor="end" font-size="10.5" font-weight="700" class="t3">{sub}</text>
@@ -178,7 +178,7 @@ def render_diary(tiles, weekly):
     bw = (W - 2 * PAD) / n
     counts = [c for _, c in weekly]
     top = max(counts, default=0) or 1
-    palette = ["#FF9ECF", "#C9B0FF", "#9AD8FF", "#8EF0D0", "#FFE08F", "#FFB89A"]
+    palette = ["#FF9ECF", "#FFB3D6", "#FFB8DC", "#FFCDB8", "#FFE08F", "#FFB89A"]
     bars = []
     for i, (_, v) in enumerate(weekly):
         h = max(3, BH * v / top)
@@ -190,7 +190,7 @@ def render_diary(tiles, weekly):
   <text x="{W-PAD}" y="{BY - 8}" text-anchor="end" font-size="12" font-weight="800" class="t3">busiest day {peak_day} · <tspan class="pk">{top}</tspan> ♪</text>
   <rect x="{PAD}" y="{BY + BH + 1}" width="{W - 2*PAD}" height="2" rx="1" class="track"/>
   {"".join(bars)}
-  {heart(PAD + peak*bw + bw/2, BY + 2, .6, "#FF8DC4", "bob")}''')
+  {heart(PAD + peak*bw + bw/2, BY + 2, .6, "#FF9CCB", "bob")}''')
     label = "GitHub diary — " + ", ".join(f"{t[0]} {t[1]}" for t in tiles)
     write_variants(OUT, "diary.svg", frame(W, H, "\n".join(body), label, tape_col="#FF9ECF"))
     print(label)
@@ -222,7 +222,7 @@ def activity(limit=6):
             if key in seen:
                 seen[key][3] += 1
                 continue
-            row = ["♪", "#9AD8FF", short(repo), 1, p.get("ref", "").replace("refs/heads/", ""), when, "push"]
+            row = ["♪", "#FFB8DC", short(repo), 1, p.get("ref", "").replace("refs/heads/", ""), when, "push"]
             seen[key] = row
         elif t == "ReleaseEvent" and p.get("action") == "published":
             row = ["✿", "#FF9ECF", f"released {short(repo)} {p['release'].get('tag_name', '')}", 0, "release", when, ""]
@@ -230,11 +230,11 @@ def activity(limit=6):
             act = "merged" if p.get("action") == "merged" or (p.get("pull_request") or {}).get("merged") else p["action"]
             if act == "closed":
                 continue
-            row = ["♡", "#C9B0FF", f"PR {act} · {short(repo)} #{p.get('number', '')}", 0, "pull request", when, ""]
+            row = ["♡", "#FFB3D6", f"PR {act} · {short(repo)} #{p.get('number', '')}", 0, "pull request", when, ""]
         elif t == "WatchEvent":
             row = ["★", "#FFE08F", f"starred {short(repo)}", 0, "star", when, ""]
         elif t == "CreateEvent" and p.get("ref_type") == "repository":
-            row = ["✧", "#8EF0D0", f"created {short(repo)}", 0, "new repo", when, ""]
+            row = ["✧", "#FFCDB8", f"created {short(repo)}", 0, "new repo", when, ""]
         elif t == "IssuesEvent" and p.get("action") == "opened":
             row = ["☁", "#FFB89A", f"issue · {short(repo)} #{(p.get('issue') or {}).get('number', '')}", 0, "issue", when, ""]
         else:
@@ -258,7 +258,7 @@ def render_activity(rows, H):
         body.append(f'''  <g class="row" style="animation-delay:{.2 + i*.1:.2f}s">
     <circle cx="{PAD+14}" cy="{y-5}" r="13" class="paper" stroke-width="1.4"/>
     <circle cx="{PAD+14}" cy="{y-5}" r="13" fill="{col}" opacity=".3"/>
-    <text x="{PAD+14}" y="{y}" text-anchor="middle" font-size="13" font-weight="900" fill="{col}">{icon}</text>
+    <text x="{PAD+14}" y="{y}" text-anchor="middle" font-size="13" font-weight="900" class="pk">{icon}</text>
     <text x="{PAD+38}" y="{y-6}" font-size="13.5" font-weight="800" class="t1">{html.escape(text[:40])}</text>
     <text x="{PAD+38}" y="{y+11}" font-size="11.5" font-weight="700" class="t3">{html.escape(sub)} · {ago(when)}</text>
   </g>''')
@@ -266,7 +266,7 @@ def render_activity(rows, H):
         body.append(f'<text x="{W/2}" y="{H/2}" text-anchor="middle" font-size="14" font-weight="800" class="t3">taking a nap… (=｀ω´=)</text>')
     body.append(f'  <text x="{W/2}" y="{H-22}" text-anchor="middle" font-size="11.5" font-weight="700" class="t3">updated {NOW:%Y-%m-%d %H:%M} UTC</text>')
     label = "Recent activity — " + "; ".join(r[2] for r in rows)
-    write_variants(OUT, "activity.svg", frame(W, H, "\n".join(body), label, "#9AD8FF", "#C9B0FF", tape_col="#9AD8FF"))
+    write_variants(OUT, "activity.svg", frame(W, H, "\n".join(body), label, "#FFB8DC", "#FFB3D6", tape_col="#FFB8DC"))
     print(label)
 
 
@@ -318,7 +318,7 @@ def render_omikuji(data, H):
     W, PAD = 440, 30
     body = [f'''  <text x="{PAD}" y="62" font-size="19" font-weight="900" class="t1"><tspan class="pk">⛩</tspan> today's omikuji</text>
   <text x="{W-PAD}" y="62" text-anchor="end" font-size="12" font-weight="700" class="t3">{TODAY:%Y-%m-%d}</text>
-  {sparkle(W-58, 108, 9, "#FFE08F", .2)}{sparkle(W-90, 140, 5, "#FF9ECF", 1.1)}{sparkle(PAD+24, 186, 5, "#C9B0FF", 1.8)}
+  {sparkle(W-58, 108, 9, "#FFE08F", .2)}{sparkle(W-90, 140, 5, "#FF9ECF", 1.1)}{sparkle(PAD+24, 186, 5, "#FFB3D6", 1.8)}
   <g class="row" style="animation-delay:.2s">
     <g class="stamp">
       <circle cx="{PAD+66}" cy="134" r="50" fill="{col}" opacity=".16"/>

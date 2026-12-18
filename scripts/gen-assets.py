@@ -3,11 +3,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import (FONT, THEME, STITCH, REDUCE, PETAL_CSS, sparkle, heart,  # noqa: E402
+from theme import (PAIR_H, FONT, THEME, STITCH, REDUCE, PETAL_CSS, sparkle, heart,  # noqa: E402
                    petals, petal_keyframes, dots_pattern, write_variants)
 
 OUT = sys.argv[1]
-INK = "#5A3A63"      # cat outline, same in both themes
+INK = "#6B2F57"      # cat outline, same in both themes
 CREAM = "#FFF8FB"
 
 
@@ -35,8 +35,8 @@ def cat():
   <ellipse cx="0" cy="0" rx="64" ry="52" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
   <!-- bow -->
   <g transform="translate(36,-42) rotate(18)">
-    <path d="M0,0 L-15,-10 L-15,10 Z" fill="#FF8DC4" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M0,0 L15,-10 L15,10 Z" fill="#FF8DC4" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0,0 L-15,-10 L-15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0,0 L15,-10 L15,10 Z" fill="#FF9CCB" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>
     <circle r="4.5" fill="#FFB3D4" stroke="{INK}" stroke-width="2"/>
   </g>
   <g class="eyes">
@@ -52,7 +52,7 @@ def cat():
   </g>
   <!-- laptop -->
   <g transform="translate(0,58)">
-    <rect x="-44" y="-8" width="88" height="54" rx="9" fill="#C9B0FF" stroke="{INK}" stroke-width="3"/>
+    <rect x="-44" y="-8" width="88" height="54" rx="9" fill="#FFB3D6" stroke="{INK}" stroke-width="3"/>
     <path d="M0,8 C-1,4 -8,3 -8,9 C-8,14 -2,17 0,21 C2,17 8,14 8,9 C8,3 1,4 0,8Z" fill="#FFF8FB"/>
     <ellipse cx="-40" cy="-6" rx="11" ry="9" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
     <ellipse cx="40" cy="-6" rx="11" ry="9" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>
@@ -81,7 +81,7 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s2"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#9AD8FF"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#FFB3D6"/><stop offset="1" stop-color="#FFB8DC"/></linearGradient>
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
     <filter id="soft" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="0" flood-color="#FF9ECF" flood-opacity=".45"/></filter>
     <clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="26"/></clipPath>
@@ -111,8 +111,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
     <rect width="{W}" height="{H}" class="bg"/>
     <g class="blob" filter="url(#blur)">
       <circle class="drift1" cx="780" cy="40" r="140" fill="#FF9ECF"/>
-      <circle class="drift2" cx="110" cy="240" r="130" fill="#C9B0FF"/>
-      <circle class="drift1" cx="460" cy="270" r="90" fill="#9AD8FF"/>
+      <circle class="drift2" cx="110" cy="240" r="130" fill="#FFB3D6"/>
+      <circle class="drift1" cx="460" cy="270" r="90" fill="#FFB8DC"/>
     </g>
     <rect width="{W}" height="{H}" fill="url(#dots)"/>
     {petals(16, W, H)}
@@ -122,8 +122,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
   <!-- sparkles -->
   {sparkle(410, 70, 11, "#FFE08F", 0)}
   {sparkle(436, 98, 6, "#FF9ECF", .9)}
-  {sparkle(600, 196, 8, "#9AD8FF", 1.6)}
-  {sparkle(850, 40, 9, "#C9B0FF", .4)}
+  {sparkle(600, 196, 8, "#FFB8DC", 1.6)}
+  {sparkle(850, 40, 9, "#FFB3D6", .4)}
   {sparkle(640, 120, 5, "#FFE08F", 2.1)}
   {sparkle(28, 40, 7, "#FF9ECF", 1.2)}
 
@@ -139,7 +139,7 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
   <g font-size="13.5" font-weight="700">
     <g transform="translate(44,184)">
       <rect width="124" height="34" rx="17" class="pill" stroke-width="1.5"/>
-      {heart(21, 11, 1.05, "#FF8DC4", "beat")}
+      {heart(21, 11, 1.05, "#FF9CCB", "beat")}
       <text x="36" y="22" class="t2">/dev/null</text>
     </g>
     <g transform="translate(180,184)">
@@ -158,8 +158,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
 
   <!-- mascot -->
   <g transform="translate({CAT_X},{CAT_Y})"><g class="bob">{cat()}</g></g>
-  {heart(CAT_X-78, CAT_Y-30, .9, "#FF8DC4", "float")}
-  {heart(CAT_X+86, CAT_Y-10, .7, "#C9B0FF", "float", "animation-delay:-1.2s")}
+  {heart(CAT_X-78, CAT_Y-30, .9, "#FF9CCB", "float")}
+  {heart(CAT_X+86, CAT_Y-10, .7, "#FFB3D6", "float", "animation-delay:-1.2s")}
   {heart(CAT_X+70, CAT_Y-60, .6, "#FF9ECF", "float", "animation-delay:-2.3s")}
 </svg>
 '''
@@ -229,14 +229,14 @@ def card(fname, name, accent, accent2, glyph, line1, line2, tags, extra="", tilt
 
 
 card(
-    "card-refbin.svg", "Refbin", "#FF9ECF", "#C9B0FF",
+    "card-refbin.svg", "Refbin", "#FF9ECF", "#FFB3D6",
     '<g fill="url(#e)"><rect x="10" y="10" width="8" height="8" rx="3"/><rect x="22" y="10" width="8" height="8" rx="3" opacity=".55"/>'
     '<rect x="10" y="22" width="8" height="8" rx="3" opacity=".55"/><rect class="blink" x="22" y="22" width="8" height="8" rx="3"/></g>',
     "Local-first macOS reference lib.", "75MB RAM · 1ms OCR · MCP server",
-    ["Swift 6", "AppKit", "MCP"], tilt=-2.2, tape_col="#C9B0FF",
+    ["Swift 6", "AppKit", "MCP"], tilt=-2.2, tape_col="#FFB3D6",
 )
 card(
-    "card-3am.svg", "3am-in-prod", "#C9B0FF", "#FFB89A",
+    "card-3am.svg", "3am-in-prod", "#FFB3D6", "#FFB89A",
     '<path d="M26,8 A12,12 0 1 0 30,27 A9,9 0 1 1 26,8Z" fill="url(#e)"/>'
     '<path class="blink" d="M28,10 l1.4,3 3,1.4 -3,1.4 -1.4,3 -1.4,-3 -3,-1.4 3,-1.4Z" fill="#FFE08F"/>',
     "3 AM prod-outage simulator.", "Rust state engine · pseudo-tty",
@@ -245,16 +245,16 @@ card(
     extra=f'<text x="{CW-22}" y="98" text-anchor="end" font-size="13" font-weight="800" class="lv blink">☾ 03:00</text>',
 )
 card(
-    "card-sail.svg", "Sail", "#9AD8FF", "#8EF0D0",
+    "card-sail.svg", "Sail", "#FFB8DC", "#FFCDB8",
     '<path d="M21 8 L21 30 L9 30 Z" fill="url(#e)"/><path d="M23 12 L31 30 L23 30 Z" fill="url(#e)" opacity=".6"/>'
     '<path d="M7 33 Q13 37 20 33 Q27 29 33 33" fill="none" stroke="url(#e)" stroke-width="2.2" stroke-linecap="round"/>',
     "Clean native macOS proxy client", "built around sing-box.",
-    ["Swift", "SwiftUI", "sing-box"], tilt=-1.4, tape_col="#8EF0D0",
+    ["Swift", "SwiftUI", "sing-box"], tilt=-1.4, tape_col="#FFCDB8",
 )
 
 
 # ───────────────────────────── about-me (portrait sticky note) ─────────────────────────────
-CHIP_COLORS = ["#FF9ECF", "#C9B0FF", "#9AD8FF", "#8EF0D0", "#FFE08F", "#FFB89A"]
+CHIP_COLORS = ["#FF9ECF", "#FFB3D6", "#FFB8DC", "#FFCDB8", "#FFE08F", "#FFB89A"]
 ROWS = [
     ("head", "♡ about-me", "pk"),
     ("kv", "handle", "unreadcode"),
@@ -276,18 +276,20 @@ ROWS = [
 
 AW = 440
 NX, NY, NW = 20, 34, 400
-STEP = 30
-HEAD_GAP = 10            # extra air above each section heading (except the first)
+STEP = 32
+HEAD_GAP = 14            # extra air above each section heading (except the first)
 KEY_W = 94
+VX = NX + 26 + KEY_W     # every value (plain text or chips) starts here
 
-ys, y = [], NY + 40
+AH = PAIR_H
+NH = AH - NY - 22
+span = STEP * (len(ROWS) - 1) + HEAD_GAP * (sum(r[0] == "head" for r in ROWS) - 1)
+ys, y = [], NY + (NH - span - 20) / 2 + 15   # centre the rows inside the note
 for i, row in enumerate(ROWS):
     if row[0] == "head" and i:
         y += HEAD_GAP
-    ys.append(y)
+    ys.append(round(y, 1))
     y += STEP
-NH = y - NY + 4
-AH = NY + NH + 22
 
 
 def note_rows():
@@ -301,9 +303,9 @@ def note_rows():
         _, k, v = row
         parts = [f'<text x="{NX+32}" y="{y}" font-size="13" font-weight="700" class="t3">{html.escape(k)}</text>']
         if isinstance(v, str):
-            parts.append(f'<text x="{NX+32+KEY_W}" y="{y}" font-size="13.5" font-weight="700" class="t1">{html.escape(v)}</text>')
+            parts.append(f'<text x="{VX}" y="{y}" font-size="13.5" font-weight="700" class="t1">{html.escape(v)}</text>')
         else:
-            cx = NX + 26 + KEY_W
+            cx = VX
             for item in v:
                 w = round(len(item) * 7.4 + 22)
                 col = CHIP_COLORS[ci % len(CHIP_COLORS)]
@@ -334,7 +336,7 @@ def tape(x, y, rot, color):
 about = f'''<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="{AW}" height="{AH}" viewBox="0 0 {AW} {AH}" role="img" aria-label="about me — handle unreadcode, home /dev/null; roots PHP, Go, Python, MySQL, Redis, Linux, Docker; right now Swift 6, AppKit, SwiftUI, Rust, WebAssembly, Agents, MCP servers">
   <defs>
     {dots_pattern()}
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#9AD8FF"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ECF"/><stop offset=".5" stop-color="#FFB3D6"/><stop offset="1" stop-color="#FFB8DC"/></linearGradient>
     <linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#FF9ECF" stop-opacity=".30"/><stop offset="1" stop-color="#FF9ECF" stop-opacity="0"/></linearGradient>
     <pattern id="tapeStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#fff"/></pattern>
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
@@ -349,13 +351,13 @@ about = f'''<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="
     .hl{{animation:hl 18s steps(1) 2s infinite}}
     @keyframes hl{{{"".join(kf)}}}
     .breathe{{animation:breathe 6s ease-in-out infinite alternate}}
-    @keyframes breathe{{from{{opacity:.14}}to{{opacity:.3}}}}
+    @keyframes breathe{{from{{opacity:.22}}to{{opacity:.42}}}}
     {REDUCE}
   </style>
 
   <g clip-path="url(#c)">
     <rect width="{AW}" height="{AH}" class="bg"/>
-    <circle class="breathe" cx="{AW-40}" cy="{AH-40}" r="130" fill="#C9B0FF" filter="url(#blur)"/>
+    <circle class="breathe" cx="{AW-40}" cy="{AH-40}" r="130" fill="#FFB3D6" filter="url(#blur)"/>
     <circle class="breathe" cx="60" cy="60" r="110" fill="#FF9ECF" filter="url(#blur)" style="animation-delay:-3s"/>
     <rect width="{AW}" height="{AH}" fill="url(#dots)"/>
   </g>
@@ -366,7 +368,7 @@ about = f'''<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="
 
   <g class="hl" transform="translate(-999,0)">
     <rect x="10" y="-21" width="{NW-20}" height="28" rx="14" fill="url(#hl)"/>
-    {heart(20, -12, .75, "#FF8DC4")}
+    {heart(20, -12, .75, "#FF9CCB")}
   </g>
 
   {note_rows()}
@@ -381,7 +383,7 @@ write("config.svg", about)
 # ───────────────────────────── divider ─────────────────────────────
 divider = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="30" viewBox="0 0 900 30" role="img" aria-label="divider">
   <style>
-    .hr{{stroke:#5A4672}} @media (prefers-color-scheme: light){{.hr{{stroke:#FFC9E2}}}}
+    .hr{{stroke:#FFB3D6}} @media (prefers-color-scheme: light){{.hr{{stroke:#FFC4DE}}}}
     .hop{{animation:hop 8s linear infinite}}
     @keyframes hop{{from{{transform:translateX(-20px)}}to{{transform:translateX(920px)}}}}
     .jump{{animation:jump .5s ease-out infinite alternate}}
@@ -391,9 +393,9 @@ divider = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="30" vi
   </style>
   <line x1="20" y1="15" x2="400" y2="15" class="hr" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
   <line x1="500" y1="15" x2="880" y2="15" class="hr" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
-  {heart(424, 8, .8, "#C9B0FF")}
-  {heart(450, 5, 1.15, "#FF8DC4")}
-  {heart(476, 8, .8, "#9AD8FF")}
+  {heart(424, 8, .8, "#FFB3D6")}
+  {heart(450, 5, 1.15, "#FF9CCB")}
+  {heart(476, 8, .8, "#FFB8DC")}
   {sparkle(408, 15, 4, "#FFE08F", 0)}
   {sparkle(492, 15, 4, "#FFE08F", 1.3)}
   <g class="hop"><g class="jump">{heart(0, 6, .6, "#FF9ECF")}</g></g>
