@@ -41,10 +41,10 @@
 <h3 align="center">♫ on my playlist ♫</h3>
 
 <p align="center">
-  <a href="https://music.163.com/#/song?id=28875230"><picture>
+  <a href="https://unreadcode.github.io/unreadcode/music/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/music-dark.svg"/>
     <source media="(prefers-color-scheme: light)" srcset="./assets/music-light.svg"/>
-    <img src="./assets/music-dark.svg" width="100%" alt="Now playing: 晚安喵 — 艾索 (click to listen on NetEase Cloud Music)"/>
+    <img src="./assets/music-dark.svg" width="100%" alt="Now playing: 晚安喵 — 艾索 (click to open the player)"/>
   </picture></a>
 </p>
 
