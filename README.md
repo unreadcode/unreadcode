@@ -48,10 +48,9 @@
       <a href="https://github.com/unreadcode/refbin/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/refbin?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFB3D6&labelColor=FFE6F1" alt="stars"/></a>
     </td>
     <td width="33%" valign="top" align="center">
-      <a href="https://github.com/unreadcode/3am-in-prod"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-3am-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-3am-light.svg"/><img src="./assets/card-3am-dark.svg" width="100%" alt="3am-in-prod"/></picture></a>
+      <a href="https://github.com/unreadcode/midhop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-midhop-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-midhop-light.svg"/><img src="./assets/card-midhop-dark.svg" width="100%" alt="Midhop"/></picture></a>
       <br/>
-      <a href="https://github.com/unreadcode/3am-in-prod/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/3am-in-prod?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFB3D6&labelColor=FFE6F1" alt="stars"/></a>
-      <a href="https://unreadcode.github.io/3am-in-prod/"><img src="https://img.shields.io/badge/play-online-FFCDB8?style=flat&logo=webassembly&logoColor=6B2F57&labelColor=FFEDE4" alt="Play online"/></a>
+      <a href="https://github.com/unreadcode/midhop/stargazers"><img src="https://img.shields.io/github/stars/unreadcode/midhop?style=flat&logo=github&logoColor=6B2F57&label=stars&color=FFB3D6&labelColor=FFE6F1" alt="stars"/></a>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="https://github.com/unreadcode/sail"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sail-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/card-sail-light.svg"/><img src="./assets/card-sail-dark.svg" width="100%" alt="Sail"/></picture></a>
